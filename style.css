@@ -1,0 +1,277 @@
+/* Основной фон и шрифты */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+    font-family: 'Barlow', sans-serif;
+    background-color: #EFF6FF;
+    font-weight: 300;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    color: #2A4A5C;
+}
+.container {
+  display: flex;              /* делим экран на 2 части */
+  height: 100vh;              /* на всю высоту экрана */
+
+}
+.left {
+  width: 50%;                 /* левая половина */
+  background-color: #ffffff;  /* запасной цвет */
+  position: relative;
+}
+.left img {
+  width: 100%;                  /* изображение занимает всю ширину блока */
+  height: 100%;
+  object-fit: cover;
+ }         /* изображение подгоняется под блок */
+  
+.left .logo {
+    
+    top: 20px;            /* отступ сверху */
+    left: 35px;           /* отступ слева */
+    width: 116px;         /* нужная ширина */
+    height: auto;         /* сохраняем пропорции */
+    z-index: 10;          /* поверх фонового изображения */
+    position: absolute;   /* привязка к блоку .left */
+}
+.right {
+  width: 50%;                 /* правая половина */
+  background-color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+}
+
+h1 {
+    text-align: left;
+    font-size: 24px;
+    font-weight: 500;
+    color: #7b8a92
+}
+h3 {
+    text-align: left;
+    font-size: 16px;
+    font-weight: 400;
+    color: #96A5B1;
+}
+
+/* Социальные кнопки */
+.social-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: flex-start; 
+    width: 100%;   
+    margin: 0;
+    padding: 0;
+}  
+
+.social-buttons button {
+    position: relative; 
+    color: #FFFFFF;
+    border-radius: 0%;
+    font-weight: 400; 
+    font-size: 11px; 
+    font-family: 'Barlow', sans-serif; 
+    text-decoration: none;
+    width: 205px; /* фиксированная ширина кнопок */
+    height: 34px; /* фиксированная высота кнопок */
+    text-align: center; 
+    box-sizing: border-box;
+}
+
+.btn-fb { background-color: #255A9B;}
+.btn-in { background-color: #0075B6; }
+
+.icon {
+  width: 15px;
+  height: 16px;
+  position: absolute;/* делаем иконку абсолютной внутри кнопки */
+  left: 12px; /* позиционируем иконку слева внутри кнопки */
+}
+
+/* Разделитель */
+.divider {
+    display:flex;/* делаем разделитель флекс-контейнером */
+    text-align: left;
+    font-size: 10px;
+    margin: 2.5rem 0;
+    font-weight: normal;
+    color: #7B8A92;
+    align-items: center;
+    margin-left: 104px; /*сдвинула чтобы выровнить с кнопками*/
+}
+.divider::before,
+.divider::after {
+    content: "";                  /* создаём линии */
+    width: 90px; 
+    height: 0.5px;                  /* толщина линии */
+    background-color: #7B8A92;    /* цвет линии, совпадает с текстом */
+    margin: 0 10px;               /* отступ между текстом и линиями */
+}
+/*пробный вариант формы с полями в строку*/
+
+.form-row {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.input-container {
+    position: relative;
+    width: 204px;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    background-color: white;
+    transition: border-color 0.2s ease;
+    flex: 1;
+    min-width: 0;
+    font-family: 'Barlow', sans-serif;
+    box-sizing: border-box; 
+    padding: 6px;
+    padding-left: 10px;
+    flex: none; 
+}
+
+.input-label {
+    display: block;
+    font-size: 12px;
+    color: #9D9E9D;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.input-field {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+
+}
+
+.input-field::placeholder {
+    color: #484848;
+    font-size: 12px;
+    box-sizing: border-box;
+    font-family: 'Barlow', sans-serif;
+}
+/* Эффект при наведении */
+.input-container:hover {
+  border-left: 2px solid #409DFD; /* левая полоса загорается синим */
+  padding-bottom: calc(1rem - 3px);
+}
+
+h2 {
+    margin-top: 2rem;
+    font-size: 18px;
+    font-weight: 400;
+    color: #7B8A92;
+}
+h4 {
+    font-size: 12px;
+    font-weight: 300;
+    color: #96A5B1;
+    margin-bottom: 1rem;
+}
+
+.radio-row {
+    display: flex;
+    gap: 40px;              /* расстояние между радио-кнопками */
+    align-items: center;    /* вертикальное выравнивание */
+}
+
+.option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 13px;
+    color: #13222b;
+    font-weight: 500;
+
+}
+.option::after {
+  content: "\24D8"; /* символ i в кружке */
+  display: inline-block;
+  font-size: 14px;
+  color: #3698FB;
+  cursor: pointer; /* чтобы выглядело интерактивно */
+}
+/* Скрываем стандартный вид кнопки */
+.option input[type="radio"] {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 3px solid #3698FB; /* синий контур */
+    border-radius: 50%;    
+    background-color: #fff; 
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-right: 8px;
+}
+
+.tooltip {
+    font-size: 10px;
+    visibility: hidden;
+    opacity: 0;
+    background: #FFFFFF;
+    color: #7B8A92;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    transform: translateY(8px);
+    width: 220px;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 1;
+}
+
+.option:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/* Чекбокс согласия */
+.agree {
+    margin-top: 1rem;
+    font-size: 14px;
+}
+
+.agree input[type="checkbox"] {
+    accent-color: #3698FB;
+    margin-right: 8px;
+}
+
+.agree a {
+    color: #255A9B;
+    text-decoration: none;
+}
+
+.agree a:hover {
+    text-decoration: underline;
+}
+
+/* Кнопка Create Account */
+button {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #3698FB;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+}
+
+button:hover {
+    background-color: #1f7be0;
+}
