@@ -237,25 +237,8 @@ h4 {
     opacity: 1;
 }
 
+.agree :hover {
 
-/* Чекбокс согласия */
-.agree {
-    margin-top: 1rem;
-    font-size: 14px;
-}
-
-.agree input[type="checkbox"] {
-    accent-color: #3698FB;
-    margin-right: 8px;
-}
-
-.agree a {
-    color: #255A9B;
-    text-decoration: none;
-}
-
-.agree a:hover {
-    text-decoration: underline;
 }
 
 /* Кнопка Create Account */
